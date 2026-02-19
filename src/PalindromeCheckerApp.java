@@ -1,19 +1,25 @@
-// File: UseCase1PalindromeCheckerApp.java
+// File: PalindromeCheckerApp.java
 
 public class PalindromeCheckerApp {
 
-    // Application Version
     static final String APP_VERSION = "1.0";
 
     public static void main(String[] args) {
-        // Welcome message
+        // Welcome message (from UC1)
         System.out.println("*************************************");
         System.out.println(" Welcome to the Palindrome Checker App ");
         System.out.println("*************************************");
         System.out.println("Application Version: " + APP_VERSION);
         System.out.println();
 
-        // You can later add code here to continue to the next use case
-        System.out.println("The application is ready for palindrome checking...");
+        // UC2: Hardcoded palindrome check
+        String word = "madam";
+        String reversed = new StringBuilder(word).reverse().toString();
+
+        if (word.equals(reversed)) {
+            System.out.println("\"" + word + "\" is a palindrome!");
+        } else {
+            System.out.println("\"" + word + "\" is NOT a palindrome.");
+        }
     }
 }
