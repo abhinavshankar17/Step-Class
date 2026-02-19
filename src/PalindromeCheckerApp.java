@@ -1,37 +1,35 @@
 import java.util.Scanner;
+import java.util.Stack;
 
 public class PalindromeCheckerApp {
 
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
+        Stack<Character> stack = new Stack<>();
 
-        System.out.println("=== Palindrome Checker App - UC4 ===");
+        System.out.println("=== Palindrome Checker App - UC5 ===");
         System.out.print("Enter a string: ");
         String inputString = scanner.nextLine();
 
-        // Step 1: Convert string to character array
-        char[] characters = inputString.toCharArray();
+        // Step 1: Push characters into stack
+        for (int i = 0; i < inputString.length(); i++) {
+            stack.push(inputString.charAt(i));
+        }
 
-        // Step 2: Two-pointer approach
-        int start = 0;
-        int end = characters.length - 1;
-
+        // Step 2: Pop characters and compare
         boolean isPalindrome = true;
 
-        while (start < end) {
+        for (int i = 0; i < inputString.length(); i++) {
+            char poppedChar = stack.pop();
 
-            // Step 3: Compare start and end characters
-            if (characters[start] != characters[end]) {
+            if (inputString.charAt(i) != poppedChar) {
                 isPalindrome = false;
                 break;
             }
-
-            start++;
-            end--;
         }
 
-        // Display result
+        // Step 3: Print result
         if (isPalindrome) {
             System.out.println("Result: The given string is a Palindrome.");
         } else {
