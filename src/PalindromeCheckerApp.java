@@ -6,19 +6,33 @@ public class PalindromeCheckerApp {
 
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("=== Palindrome Checker App - UC3 ===");
+        System.out.println("=== Palindrome Checker App - UC4 ===");
         System.out.print("Enter a string: ");
-        String originalString = scanner.nextLine();
+        String inputString = scanner.nextLine();
 
-        // Step 1: Reverse the string using for loop
-        String reversedString = "";
+        // Step 1: Convert string to character array
+        char[] characters = inputString.toCharArray();
 
-        for (int i = originalString.length() - 1; i >= 0; i--) {
-            reversedString = reversedString + originalString.charAt(i);
+        // Step 2: Two-pointer approach
+        int start = 0;
+        int end = characters.length - 1;
+
+        boolean isPalindrome = true;
+
+        while (start < end) {
+
+            // Step 3: Compare start and end characters
+            if (characters[start] != characters[end]) {
+                isPalindrome = false;
+                break;
+            }
+
+            start++;
+            end--;
         }
 
-        // Step 2: Compare original and reversed string
-        if (originalString.equals(reversedString)) {
+        // Display result
+        if (isPalindrome) {
             System.out.println("Result: The given string is a Palindrome.");
         } else {
             System.out.println("Result: The given string is NOT a Palindrome.");
