@@ -1,29 +1,36 @@
 import java.util.Scanner;
 import java.util.Stack;
+import java.util.Queue;
+import java.util.LinkedList;
 
 public class PalindromeCheckerApp {
 
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
-        Stack<Character> stack = new Stack<>();
 
-        System.out.println("=== Palindrome Checker App - UC5 ===");
+        Stack<Character> stack = new Stack<>();
+        Queue<Character> queue = new LinkedList<>();
+
+        System.out.println("=== Palindrome Checker App - UC6 ===");
         System.out.print("Enter a string: ");
         String inputString = scanner.nextLine();
 
-        // Step 1: Push characters into stack
+        // Step 1: Enqueue and Push characters
         for (int i = 0; i < inputString.length(); i++) {
-            stack.push(inputString.charAt(i));
+            char ch = inputString.charAt(i);
+            stack.push(ch);      // LIFO
+            queue.add(ch);       // FIFO
         }
 
-        // Step 2: Pop characters and compare
+        // Step 2: Compare dequeue vs pop
         boolean isPalindrome = true;
 
-        for (int i = 0; i < inputString.length(); i++) {
-            char poppedChar = stack.pop();
+        while (!stack.isEmpty()) {
+            char fromStack = stack.pop();     // LIFO
+            char fromQueue = queue.remove();  // FIFO
 
-            if (inputString.charAt(i) != poppedChar) {
+            if (fromStack != fromQueue) {
                 isPalindrome = false;
                 break;
             }
