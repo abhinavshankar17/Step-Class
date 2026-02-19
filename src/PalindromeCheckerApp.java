@@ -6,35 +6,35 @@ public class PalindromeCheckerApp {
 
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("=== Palindrome Checker App - UC9 ===");
+        System.out.println("=== Palindrome Checker App - UC10 ===");
         System.out.print("Enter a string: ");
         String inputString = scanner.nextLine();
 
-        boolean isPalindrome = checkPalindrome(inputString, 0, inputString.length() - 1);
+        // Step 1: Normalize string
+        // Remove all spaces and convert to lowercase
+        String normalizedString = inputString.replaceAll("\\s+", "").toLowerCase();
 
+        // Step 2: Apply palindrome logic (Two-pointer approach)
+        boolean isPalindrome = true;
+        int start = 0;
+        int end = normalizedString.length() - 1;
+
+        while (start < end) {
+            if (normalizedString.charAt(start) != normalizedString.charAt(end)) {
+                isPalindrome = false;
+                break;
+            }
+            start++;
+            end--;
+        }
+
+        // Step 3: Display result
         if (isPalindrome) {
-            System.out.println("Result: The given string is a Palindrome.");
+            System.out.println("Result: The given string is a Palindrome (ignoring spaces and case).");
         } else {
             System.out.println("Result: The given string is NOT a Palindrome.");
         }
 
         scanner.close();
-    }
-
-    // Recursive method
-    public static boolean checkPalindrome(String str, int start, int end) {
-
-        // Base Condition: If start crosses end
-        if (start >= end) {
-            return true;
-        }
-
-        // If characters do not match
-        if (str.charAt(start) != str.charAt(end)) {
-            return false;
-        }
-
-        // Recursive call for smaller substring
-        return checkPalindrome(str, start + 1, end - 1);
     }
 }
