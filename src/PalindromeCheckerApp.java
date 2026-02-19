@@ -6,22 +6,22 @@ public class PalindromeCheckerApp {
 
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("=== Palindrome Checker App (UC3) ===");
+        System.out.println("=== Palindrome Checker App - UC3 ===");
         System.out.print("Enter a string: ");
-        String original = scanner.nextLine();
+        String originalString = scanner.nextLine();
 
-        // Reverse string using for loop
-        String reversed = "";
+        // Step 1: Reverse the string using for loop
+        String reversedString = "";
 
-        for (int i = original.length() - 1; i >= 0; i--) {
-            reversed = reversed + original.charAt(i);
+        for (int i = originalString.length() - 1; i >= 0; i--) {
+            reversedString = reversedString + originalString.charAt(i);
         }
 
-        // Compare original and reversed string
-        if (original.equals(reversed)) {
-            System.out.println("The given string is a Palindrome.");
+        // Step 2: Compare original and reversed string
+        if (originalString.equals(reversedString)) {
+            System.out.println("Result: The given string is a Palindrome.");
         } else {
-            System.out.println("The given string is NOT a Palindrome.");
+            System.out.println("Result: The given string is NOT a Palindrome.");
         }
 
         scanner.close();
