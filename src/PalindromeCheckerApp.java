@@ -1,25 +1,29 @@
-// File: PalindromeCheckerApp.java
+import java.util.Scanner;
 
 public class PalindromeCheckerApp {
 
-    static final String APP_VERSION = "1.0";
-
     public static void main(String[] args) {
-        // Welcome message (from UC1)
-        System.out.println("*************************************");
-        System.out.println(" Welcome to the Palindrome Checker App ");
-        System.out.println("*************************************");
-        System.out.println("Application Version: " + APP_VERSION);
-        System.out.println();
 
-        // UC2: Hardcoded palindrome check
-        String word = "madam";
-        String reversed = new StringBuilder(word).reverse().toString();
+        Scanner scanner = new Scanner(System.in);
 
-        if (word.equals(reversed)) {
-            System.out.println("\"" + word + "\" is a palindrome!");
-        } else {
-            System.out.println("\"" + word + "\" is NOT a palindrome.");
+        System.out.println("=== Palindrome Checker App (UC3) ===");
+        System.out.print("Enter a string: ");
+        String original = scanner.nextLine();
+
+        // Reverse string using for loop
+        String reversed = "";
+
+        for (int i = original.length() - 1; i >= 0; i--) {
+            reversed = reversed + original.charAt(i);
         }
+
+        // Compare original and reversed string
+        if (original.equals(reversed)) {
+            System.out.println("The given string is a Palindrome.");
+        } else {
+            System.out.println("The given string is NOT a Palindrome.");
+        }
+
+        scanner.close();
     }
 }
