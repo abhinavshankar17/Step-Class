@@ -1,18 +1,60 @@
-import java.util.Scanner;
 import java.util.Stack;
-import java.util.Deque;
-import java.util.LinkedList;
 
-// Strategy Interface
-interface PalindromeStrategy {
-    boolean checkPalindrome(String input);
-}
+public class PalindromeCheckerApp {
 
-// Stack-based strategy
-class StackStrategy implements PalindromeStrategy {
+    public static void main(String[] args) {
 
-    @Override
-    public boolean checkPalindrome(String input) {
+        String input = "madamimadam";  // Test string (you can increase size for better benchmarking)
+
+        System.out.println("=== Palindrome Checker App - UC13 (Performance Comparison) ===");
+        System.out.println("Input String: " + input);
+        System.out.println();
+
+        // Reverse String Approach
+        long start1 = System.nanoTime();
+        boolean result1 = reverseStringMethod(input);
+        long end1 = System.nanoTime();
+        long time1 = end1 - start1;
+
+        // Stack Approach
+        long start2 = System.nanoTime();
+        boolean result2 = stackMethod(input);
+        long end2 = System.nanoTime();
+        long time2 = end2 - start2;
+
+        // Two Pointer Approach
+        long start3 = System.nanoTime();
+        boolean result3 = twoPointerMethod(input);
+        long end3 = System.nanoTime();
+        long time3 = end3 - start3;
+
+        // Display Results
+        System.out.println("Reverse String Method Result: " + result1);
+        System.out.println("Execution Time: " + time1 + " ns");
+        System.out.println();
+
+        System.out.println("Stack Method Result: " + result2);
+        System.out.println("Execution Time: " + time2 + " ns");
+        System.out.println();
+
+        System.out.println("Two Pointer Method Result: " + result3);
+        System.out.println("Execution Time: " + time3 + " ns");
+    }
+
+    // Method 1: Reverse String
+    public static boolean reverseStringMethod(String input) {
+
+        String reversed = "";
+
+        for (int i = input.length() - 1; i >= 0; i--) {
+            reversed = reversed + input.charAt(i);
+        }
+
+        return input.equals(reversed);
+    }
+
+    // Method 2: Stack
+    public static boolean stackMethod(String input) {
 
         Stack<Character> stack = new Stack<>();
 
@@ -28,64 +70,21 @@ class StackStrategy implements PalindromeStrategy {
 
         return true;
     }
-}
 
-// Deque-based strategy
-class DequeStrategy implements PalindromeStrategy {
+    // Method 3: Two Pointer
+    public static boolean twoPointerMethod(String input) {
 
-    @Override
-    public boolean checkPalindrome(String input) {
+        int start = 0;
+        int end = input.length() - 1;
 
-        Deque<Character> deque = new LinkedList<>();
-
-        for (int i = 0; i < input.length(); i++) {
-            deque.addLast(input.charAt(i));
-        }
-
-        while (deque.size() > 1) {
-            if (deque.removeFirst() != deque.removeLast()) {
+        while (start < end) {
+            if (input.charAt(start) != input.charAt(end)) {
                 return false;
             }
+            start++;
+            end--;
         }
 
         return true;
-    }
-}
-
-// Main Application
-public class PalindromeCheckerApp {
-
-    public static void main(String[] args) {
-
-        Scanner scanner = new Scanner(System.in);
-
-        System.out.println("=== Palindrome Checker App - UC12 (Strategy Pattern) ===");
-        System.out.print("Enter a string: ");
-        String inputString = scanner.nextLine();
-
-        System.out.println("Choose Strategy:");
-        System.out.println("1. Stack Strategy");
-        System.out.println("2. Deque Strategy");
-        System.out.print("Enter choice (1 or 2): ");
-        int choice = scanner.nextInt();
-
-        // Inject strategy at runtime
-        PalindromeStrategy strategy;
-
-        if (choice == 1) {
-            strategy = new StackStrategy();
-        } else {
-            strategy = new DequeStrategy();
-        }
-
-        boolean result = strategy.checkPalindrome(inputString);
-
-        if (result) {
-            System.out.println("Result: The given string is a Palindrome.");
-        } else {
-            System.out.println("Result: The given string is NOT a Palindrome.");
-        }
-
-        scanner.close();
     }
 }
